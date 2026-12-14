@@ -1,0 +1,10 @@
+pytest
+playwright
+pytest-playwright
+pytest-rerunfailures
+pytest-html
+allure-reporting
+pytest-xdist
+
+
+pip install -r requirements.txt
