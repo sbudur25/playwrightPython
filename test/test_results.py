@@ -1,26 +1,27 @@
 import pytest
 from playwright.sync_api import Page, expect
-from home.pages import Homepage
-from results.page import ResultsPage
+from pages.home import Homepage
+from pages.results import ResultsPage
 
 #Creating variables for respective locators
 #Defining action methods(Common methods)
 
-def test_validateNavigationToTheResultScreen(page: Page, applicationNavigation):
-    HomePageObj=Homepage(page)
-    HomePageObj.fillTheDataInSearchBox()
-    HomePageObj.clickGoBtn()
-    ResultsPageobj=ResultsPage()
-    ResultsPageobj.assertResultsHeading()
+def test_validateNavigationToTheResultScreen(page: Page, applicationNavigation, homePageobject, resultsPageobject):
+
+    page.wait_for_timeout(45000)
+    homePageobject.fillTheDataInSearchBox("Iphone")
+    homePageobject.clickGoBtn()
+    resultsPageobject.assertResultsHeading()
 
 
 
-def test_validateTheResultsSideBar(page: Page, applicationNavigation):
-    HomePageObj=Homepage(page)
-    HomePageObj.fillTheDataInSearchBox()
-    HomePageObj.clickGoBtn()
-    HomePageObj.assertPopularShoppingIdeas()
-    HomePageObj.assertFreeShippingEligibility()
-    HomePageObj.assertBrands()
+def test_validateTheResultsSideBar(page: Page, applicationNavigation, homePageobject, resultsPageobject):
+
+    homePageobject.fillTheDataInSearchBox("Iphone")
+    homePageobject.clickGoBtn()
+    
+    resultsPageobject.assertPopularShoppingIdeas()
+    resultsPageobject.assertFreeShippingEligibility()
+    resultsPageobject.assertBrands()
     
     

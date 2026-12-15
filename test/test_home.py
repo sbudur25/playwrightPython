@@ -1,6 +1,6 @@
 import pytest
 from playwright.sync_api import Page, expect
-from home.pages import Homepage
+from pages.home import Homepage
 
 @pytest.mark.smoke
 def test_homeUI(page: Page):        
@@ -9,12 +9,10 @@ def test_homeUI(page: Page):
     expect(page).to_have_title("Amazon.com. Spend less. Smile more.")
 
 
-def test_validateHomeScreenElements(page: Page, applicationNavigation):
-    #page=applicationNavigation
-    HomePageObj=Homepage(page)
-    HomePageObj.assertAmazonLogo()
-    HomePageObj.assertSearchBox()
-    HomePageObj.assertItemsInTheCart()
+def test_validateHomeScreenElements(page: Page, applicationNavigation, homePageobject):
+    homePageobject.assertAmazonLogo()
+    homePageobject.assertSearchBox()
+    homePageobject.assertItemsInTheCart()
     
 
 

@@ -9,4 +9,6 @@ Allure
 
 pip install allure-pytest
 
-    --
+    --alluredir=allure-report
+
+allure serve allure-results

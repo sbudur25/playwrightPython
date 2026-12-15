@@ -1,0 +1,15 @@
+allure-results
+allure1-results
+pages/__pycache__
+.pytest_cache
+test/__pycache__
+report.html
+report1.html
+report2.html
+report3.html
+report4.html
+report5.html
+report6.html
+report7.html
+assets
+allure2-results
