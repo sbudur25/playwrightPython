@@ -1,10 +1,10 @@
 pytest
 playwright
 pytest-playwright
+pytest-xdist
 pytest-rerunfailures
 pytest-html
-allure-reporting
-pytest-xdist
+allure-pytest
 
 
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
